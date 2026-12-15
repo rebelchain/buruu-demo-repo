@@ -11,6 +11,7 @@ export function calculateTotal(subtotal: number, discountPct: number): number {
   }
 
   // INTENTIONAL BUG: missing clamp when discountPct > 100
-  const discounted = subtotal - (subtotal * discountPct) / 100;
+  const clamped = Math.min(discountPct, 100);
+  const discounted = subtotal - (subtotal * clamped) / 100;
   return Number(discounted.toFixed(2));
 }
